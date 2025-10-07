@@ -22,6 +22,7 @@
 
 <style scoped>
 header {
+  align-items: center;
   box-shadow: 0 0.25rem 0.75rem 0 #cccccc;
   display: flex;
   gap: 2rem;
