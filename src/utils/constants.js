@@ -1,3 +1,54 @@
+export const OPTION_DATA = [
+  {
+    id: 0,
+    label: 'Background',
+    labelledby: 'background',
+    type: 'background',
+  },
+  {
+    id: 1,
+    label: 'Headings',
+    labelledby: 'headings',
+    type: 'headings',
+  },
+  {
+    id: 2,
+    label: 'Body',
+    labelledby: 'body',
+    type: 'body',
+  },
+  {
+    id: 3,
+    label: 'Header bg',
+    labelledby: 'header-background',
+    type: 'headerBackground',
+  },
+  {
+    id: 4,
+    label: 'Header text',
+    labelledby: 'header-text',
+    type: 'headerText',
+  },
+  {
+    id: 5,
+    label: 'Button bg',
+    labelledby: 'button-background',
+    type: 'buttonBackground',
+  },
+  {
+    id: 6,
+    label: 'Button text',
+    labelledby: 'button-text',
+    type: 'buttonText',
+  },
+  {
+    id: 7,
+    label: 'Links',
+    labelledby: 'links',
+    type: 'links',
+  },
+];
+
 export const SECTION_DATA = [
   {
     id: 0,

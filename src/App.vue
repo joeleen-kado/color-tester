@@ -3,6 +3,9 @@ import Header from './components/Header.vue';
 import Options from './components/Options.vue';
 import Section from './components/Section.vue';
 import { SECTION_DATA } from './utils/constants';
+import { useColorStore } from './stores/colors';
+
+const colorStore = useColorStore();
 </script>
 
 <template>
@@ -26,7 +29,67 @@ import { SECTION_DATA } from './utils/constants';
   </main>
 </template>
 
-<style scoped>
+<style>
+body,
+#app {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+main {
+  background-color: v-bind('colorStore.colors.background');
+  min-height: 100dvh;
+}
+
+header {
+  background-color: v-bind('colorStore.colors.headerBackground');
+}
+
+header a {
+  color: v-bind('colorStore.colors.headerText');
+  text-decoration: none;
+}
+
+header p {
+  color: v-bind('colorStore.colors.headerText');
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: v-bind('colorStore.colors.headings');
+  margin: 0;
+}
+
+h1 {
+  font-size: 2.25rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+p {
+  color: v-bind('colorStore.colors.body');
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 0;
+}
+
+button {
+  background-color: v-bind('colorStore.colors.buttonBackground');
+  border: 0.0625rem solid v-bind('colorStore.colors.buttonBackground');
+  border-radius: 0.25rem;
+  color: v-bind('colorStore.colors.buttonText');
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+}
+
 article {
   margin: 0 auto;
   max-width: 90rem;

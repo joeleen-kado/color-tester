@@ -1,28 +1,19 @@
-<script setup></script>
+<script setup>
+import Option from './Option.vue';
+import { OPTION_DATA } from '../utils/constants';
+</script>
 
 <template>
-  <aside>
-    <!-- TODO: create CONST; add Pinia to track values -->
-    <div class="option">
-      <label id="background">Background</label>
-      <input aria-labelledby="background" type="color" />
-      <p>or</p>
-      <input aria-labelledby="background" type="text" placeholder="#000000" />
-    </div>
-    <div class="option">
-      <label id="background">Headings</label>
-      <input aria-labelledby="background" type="color" />
-      <p>or</p>
-      <input aria-labelledby="background" type="text" placeholder="#000000" />
-    </div>
-    <div class="option">
-      <label id="background">Body</label>
-      <input aria-labelledby="background" type="color" />
-      <p>or</p>
-      <input aria-labelledby="background" type="text" placeholder="#000000" />
-    </div>
-    <!-- TODO: link colors, button colors, header colors -->
+  <aside class="options">
+    <Option v-for="option in OPTION_DATA" class="option" :key="option.id" :option="option" />
   </aside>
 </template>
 
-<style scoped></style>
+<style scoped>
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  padding-top: 1rem;
+}
+</style>
