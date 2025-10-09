@@ -98,6 +98,11 @@ p {
   margin: 0;
 }
 
+a {
+  color: v-bind('colorStore.colors.links');
+  font-weight: 700;
+}
+
 button {
   background-color: v-bind('colorStore.colors.buttonBackground');
   border: 0.0625rem solid v-bind('colorStore.colors.buttonBackground');

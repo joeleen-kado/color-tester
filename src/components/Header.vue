@@ -31,6 +31,7 @@ header {
 
 ul {
   display: flex;
+  font-weight: 700;
   gap: 1rem;
   list-style-type: none;
   padding: 0;
