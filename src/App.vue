@@ -1,4 +1,5 @@
 <script setup>
+import { computed, ref } from 'vue';
 import Header from './components/Header.vue';
 import Options from './components/Options.vue';
 import Section from './components/Section.vue';
@@ -6,14 +7,18 @@ import { SECTION_DATA } from './utils/constants';
 import { useColorStore } from './stores/colors';
 
 const colorStore = useColorStore();
+
+const actionCopy = computed(() => (showEditor.value ? 'Hide editor' : 'Show editor'));
+
+const showEditor = ref(false);
+
+const handleToggleEditor = () => (showEditor.value = !showEditor.value);
 </script>
 
 <template>
   <main>
     <Header />
     <article>
-      <!-- TODO: fly in from bottom of the screen? -->
-      <Options />
       <Section
         v-for="section in SECTION_DATA"
         :key="section.id"
@@ -25,11 +30,24 @@ const colorStore = useColorStore();
         :linkCopy="section.linkCopy"
         :linkTo="section.linkTo"
       />
+      <Options v-if="showEditor" />
+      <button
+        class="editor-btn"
+        aria-controls="editor-panel"
+        :aria-expanded="showEditor"
+        @click="handleToggleEditor"
+      >
+        {{ actionCopy }}
+      </button>
     </article>
   </main>
 </template>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body,
 #app {
   font-family: Arial, Helvetica, sans-serif;
@@ -39,6 +57,7 @@ body,
 main {
   background-color: v-bind('colorStore.colors.background');
   min-height: 100dvh;
+  padding-bottom: 4rem;
 }
 
 header {
@@ -94,5 +113,15 @@ article {
   margin: 0 auto;
   max-width: 90rem;
   padding: 0 1rem;
+}
+
+.editor-btn {
+  background-color: #cccccc;
+  color: #000000;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
 }
 </style>

@@ -65,7 +65,7 @@ img {
   object-fit: cover;
 }
 
-@media (min-width: 75rem) {
+@media (min-width: 48rem) {
   .section__body {
     align-items: flex-start;
     flex-direction: row;
