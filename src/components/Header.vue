@@ -29,10 +29,6 @@ header {
   padding: 1rem;
 }
 
-p {
-  /* TODO: change font based on user input */
-}
-
 ul {
   display: flex;
   gap: 1rem;

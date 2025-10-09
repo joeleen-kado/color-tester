@@ -53,11 +53,11 @@ export const SECTION_DATA = [
   {
     id: 0,
     bodyCopy:
-      'I spent a surprising amount of time searching for a lightweight, easy-to-use way to test different color palettes and fonts on a somewhat real-looking (albeit minimal) website. That led me to build my own solution. I hope you find this as helpful as I do. Feel free to reach out to me with any feedback. Thank you so much for checking this out :)',
-    headingCopy: 'Color & Font Tester',
+      'I spent a surprising amount of time searching for a lightweight, easy-to-use way to test different color palettes on a somewhat real-looking (albeit minimal) website. That led me to build my own solution. I hope you find this as helpful as I do. Feel free to reach out to me with any feedback. Thank you so much for checking this out :)',
+    headingCopy: 'Color Tester',
     headingElement: 'h1',
     linkCopy: 'Send feedback',
-    linkTo: 'mailto:awren.nuit@gmail.com?subject=Color & font tester feedback',
+    linkTo: 'mailto:awren.nuit@gmail.com?subject=Color tester feedback',
   },
   {
     id: 1,
